@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Results - Solar Panel Tilt Angle{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Prediction Results
+                </h2>
+            </div>
+            <div class="card-body">
+                <!-- Input Summary -->
+                <div class="alert alert-info">
+                    <h5 class="alert-heading">
+                        <i class="fas fa-info-circle me-2"></i>Input Parameters
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Date:</strong> {{ input_data.month }}/{{ input_data.day }}/{{ input_data.year }}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Time:</strong> {{ input_data.hour }}:00
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Temperature:</strong> {{ input_data.t2m }}°C
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Wind Speed:</strong> {{ input_data.ws10m }} m/s
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predictions -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-tree me-2"></i>Random Forest
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="text-primary">{{ "%.2f"|format(rf_prediction) }}°</h2>
+                                <p class="text-muted">Machine Learning Prediction</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-primary" role="progressbar" 
+                                         style="width: {{ (rf_prediction / 90 * 100)|round }}%">
+                                    </div>
+                                </div>
+                                <small class="text-muted">Optimal tilt angle</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card text-center h-100">
+                            <div class="card-header bg-warning text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-network-wired me-2"></i>LSTM Neural Network
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="text-warning">{{ "%.2f"|format(lstm_prediction) }}°</h2>
+                                <p class="text-muted">Deep Learning Prediction</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-warning" role="progressbar" 
+                                         style="width: {{ (lstm_prediction / 90 * 100)|round }}%">
+                                    </div>
+                                </div>
+                                <small class="text-muted">Time-series based</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card text-center h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-calculator me-2"></i>Theoretical
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="text-info">{{ "%.2f"|format(theoretical_angle) }}°</h2>
+                                <p class="text-muted">Mathematical Model</p>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-info" role="progressbar" 
+                                         style="width: {{ (theoretical_angle / 90 * 100)|round }}%">
+                                    </div>
+                                </div>
+                                <small class="text-muted">Astronomical calculation</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis -->
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-bar me-2"></i>Analysis
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Model Comparison:</h6>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-circle text-primary me-2"></i>Random Forest: {{ "%.2f"|format(rf_prediction) }}°</li>
+                                            <li><i class="fas fa-circle text-warning me-2"></i>LSTM: {{ "%.2f"|format(lstm_prediction) }}°</li>
+                                            <li><i class="fas fa-circle text-info me-2"></i>Theoretical: {{ "%.2f"|format(theoretical_angle) }}°</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Recommendation:</h6>
+                                        {% set avg_angle = (rf_prediction + lstm_prediction + theoretical_angle) / 3 %}
+                                        <p class="lead text-center">
+                                            <strong>{{ "%.1f"|format(avg_angle) }}°</strong>
+                                        </p>
+                                        <p class="text-muted text-center">Average of all models</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-lightbulb me-2"></i>Tips
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled small">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Adjust panels seasonally
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Consider local weather patterns
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Monitor energy output
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Clean panels regularly
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary me-3">
+                            <i class="fas fa-redo me-2"></i>New Prediction
+                        </a>
+                        <a href="{{ url_for('visualize') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-chart-line me-2"></i>View Visualizations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

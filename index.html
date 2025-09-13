@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Solar Panel Tilt Angle Prediction - Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-calculator me-2"></i>
+                    Solar Panel Tilt Angle Prediction
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="lead text-center mb-4">
+                    Enter solar and weather data to predict the optimal tilt angle for your solar panels
+                </p>
+                
+                <form method="POST" action="{{ url_for('predict') }}" id="predictionForm">
+                    <div class="row">
+                        <!-- Date and Time Inputs -->
+                        <div class="col-md-6 mb-3">
+                            <label for="year" class="form-label">
+                                <i class="fas fa-calendar me-1"></i>Year
+                            </label>
+                            <input type="number" class="form-control" id="year" name="year" 
+                                   value="2023" min="2020" max="2030" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="month" class="form-label">
+                                <i class="fas fa-calendar-alt me-1"></i>Month
+                            </label>
+                            <select class="form-select" id="month" name="month" required>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="day" class="form-label">
+                                <i class="fas fa-calendar-day me-1"></i>Day
+                            </label>
+                            <input type="number" class="form-control" id="day" name="day" 
+                                   value="1" min="1" max="31" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="hour" class="form-label">
+                                <i class="fas fa-clock me-1"></i>Hour (24-hour format)
+                            </label>
+                            <input type="number" class="form-control" id="hour" name="hour" 
+                                   value="12" min="0" max="23" required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-sun me-2"></i>Solar Radiation Data
+                    </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="clrsky_sfc_sw_dwn" class="form-label">
+                                Clear Sky Surface Shortwave Downward (W/m²)
+                            </label>
+                            <input type="number" class="form-control" id="clrsky_sfc_sw_dwn" 
+                                   name="clrsky_sfc_sw_dwn" step="0.01" required>
+                            <div class="form-text">Clear sky solar radiation</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="allsky_sfc_sw_dwn" class="form-label">
+                                All Sky Surface Shortwave Downward (W/m²)
+                            </label>
+                            <input type="number" class="form-control" id="allsky_sfc_sw_dwn" 
+                                   name="allsky_sfc_sw_dwn" step="0.01" required>
+                            <div class="form-text">All sky solar radiation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="allsky_kt" class="form-label">
+                                All Sky Clearness Index
+                            </label>
+                            <input type="number" class="form-control" id="allsky_kt" 
+                                   name="allsky_kt" step="0.01" min="0" max="1" required>
+                            <div class="form-text">Clearness index (0-1)</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="allsky_srf_alb" class="form-label">
+                                All Sky Surface Albedo
+                            </label>
+                            <input type="number" class="form-control" id="allsky_srf_alb" 
+                                   name="allsky_srf_alb" step="0.01" min="0" max="1" required>
+                            <div class="form-text">Surface albedo (0-1)</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-thermometer-half me-2"></i>Weather Data
+                    </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="qv2m" class="form-label">
+                                Specific Humidity (g/kg)
+                            </label>
+                            <input type="number" class="form-control" id="qv2m" 
+                                   name="qv2m" step="0.01" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="t2m" class="form-label">
+                                Temperature at 2m (°C)
+                            </label>
+                            <input type="number" class="form-control" id="t2m" 
+                                   name="t2m" step="0.01" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="ws10m" class="form-label">
+                                Wind Speed at 10m (m/s)
+                            </label>
+                            <input type="number" class="form-control" id="ws10m" 
+                                   name="ws10m" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic me-2"></i>
+                            Predict Tilt Angle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Machine Learning</h5>
+                        <p class="card-text">Uses Random Forest and LSTM models trained on historical solar data for accurate predictions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Real-time Analysis</h5>
+                        <p class="card-text">Analyzes current weather and solar conditions to recommend optimal panel angles.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-leaf fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Energy Efficiency</h5>
+                        <p class="card-text">Maximize your solar panel efficiency by optimizing the tilt angle for maximum energy capture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

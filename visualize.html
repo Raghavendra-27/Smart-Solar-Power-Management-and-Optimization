@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Data Visualizations - Solar Panel Tilt Angle{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Data Visualizations
+                </h2>
+            </div>
+            <div class="card-body">
+                <p class="lead text-center mb-4">
+                    Explore patterns and trends in solar panel tilt angle data
+                </p>
+                
+                <div class="text-center mb-4">
+                    <img src="data:image/png;base64,{{ plot_url }}" class="img-fluid rounded shadow" alt="Data Visualizations">
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-calendar-alt me-2"></i>Monthly Analysis
+                                </h5>
+                                <p class="card-text">
+                                    The top-left chart shows monthly average tilt angles, revealing seasonal patterns 
+                                    in optimal solar panel positioning throughout the year.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-clock me-2"></i>Hourly Patterns
+                                </h5>
+                                <p class="card-text">
+                                    The top-right chart displays hourly tilt angles for a specific day, 
+                                    showing how the optimal angle changes throughout the day.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-project-diagram me-2"></i>Feature Correlations
+                                </h5>
+                                <p class="card-text">
+                                    The bottom-left heatmap shows correlations between different features 
+                                    and tilt angle, helping identify the most influential factors.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-chart-bar me-2"></i>Angle Distribution
+                                </h5>
+                                <p class="card-text">
+                                    The bottom-right histogram shows the distribution of tilt angles, 
+                                    providing insights into the range of optimal angles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Prediction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
